@@ -9,12 +9,11 @@ from .store import load_tasks, next_task_id, save_tasks
 def list_tasks(status: str | None = None, q: str | None = None) -> list[dict[str, Any]]:
     """Return task records, optionally filtered by status and search text."""
     tasks = load_tasks()
+    status_value = getattr(status, "value", status)
     filtered: list[dict[str, Any]] = []
 
     for task in tasks:
-        # Instructor note: intentional bug for the lab.
-        # This uses the literal string "status" instead of the query parameter value.
-        if status and task["status"] != "status":
+        if status_value and task["status"] != status_value:
             continue
 
         # Instructor note: partial feature for the lab.
